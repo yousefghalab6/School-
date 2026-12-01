@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بوابة مدرسة محمد خميس</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+        }
+        body {
+            background-color: #f4f7f6;
+            color: #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .container {
+            background: #ffffff;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+            width: 100%;
+            max-width: 500px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 24px;
+        }
+        p {
+            color: #7f8c8d;
+            margin-bottom: 25px;
+            font-size: 16px;
+        }
+        .school-link {
+            color: #3498db;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: underline;
+            transition: color 0.2s;
+        }
+        .school-link:hover {
+            color: #2980b9;
+        }
+        .btn-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        .menu-btn {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s, transform 0.2s;
+        }
+        .menu-btn:hover {
+            background-color: #2980b9;
+            transform: translateY(-2px);
+        }
+        .back-btn {
+            background-color: #e74c3c;
+            margin-top: 20px;
+            width: 100%;
+        }
+        .back-btn:hover {
+            background-color: #c0392b;
+        }
+        .hidden {
+            display: none;
+        }
+        .alert-box {
+            background-color: #fff3cd;
+            color: #856404;
+            padding: 15px;
+            border: 1px solid #ffeeba;
+            border-radius: 8px;
+            margin-top: 20px;
+            font-size: 15px;
+            font-weight: 600;
+            animation: fadeIn 0.4s ease;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- الصفحة الأولى: بيانات الطالب -->
+        <div id="page-home">
+            <h1>بيانات الطالب</h1>
+            <p>اسم الطالب: <strong>يوسف غلاب</strong></p>
+            <p>مرحباً بك. للانتقال إلى بوابة المدرسة، اضغط على اسم المدرسة أدناه:</p>
+            <p><span class="school-link" onclick="goToSchoolPage()">مدرسة محمد خميس</span></p>
+        </div>
+
+        <!-- الصفحة الثانية: خيارات المدرسة -->
+        <div id="page-school" class="hidden">
+            <h1>مدرسة محمد خميس</h1>
+            <p>اختر القسم المطلوب:</p>
+            
+            <div class="btn-grid">
+                <button class="menu-btn" onclick="showOption('شؤون الطلاب')">شؤون الطلاب</button>
+                <button class="menu-btn" onclick="showOption('معلمين المدرسة')">معلمين المدرسة</button>
+                <button class="menu-btn" onclick="showOption('الطلاب')">الطلاب</button>
+                <button class="menu-btn" onclick="showClasses()">الفصول</button>
+            </div>
+
+            <div id="alert-container"></div>
+
+            <button class="menu-btn back-btn" onclick="goHome()">الرجوع للرئيسية</button>
+        </div>
+    </div>
+
+    <script>
+        function goToSchoolPage() {
+            document.getElementById('page-home').classList.add('hidden');
+            document.getElementById('page-school').classList.remove('hidden');
+            clearAlert();
+        }
+
+        function goHome() {
+            document.getElementById('page-school').classList.add('hidden');
+            document.getElementById('page-home').classList.remove('hidden');
+            clearAlert();
+        }
+
+        function showOption(optionName) {
+            const alertContainer = document.getElementById('alert-container');
+            alertContainer.innerHTML = `<div class="alert-box">أنت تصفح الآن قسم: ${optionName}</div>`;
+        }
+
+        function showClasses() {
+            const alertContainer = document.getElementById('alert-container');
+            alertContainer.innerHTML = `<div class="alert-box">لا يوجد سجل لهذا الفصل لحين إضافة طلاب.</div>`;
+        }
+
+        function clearAlert() {
+            document.getElementById('alert-container').innerHTML = '';
+        }
+    </script>
+
+</body>
+</html>
